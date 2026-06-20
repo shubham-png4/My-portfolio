@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shubham Sanjay Patra — Full Stack & DevOps Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0d13;
+      --bg2:       #0f1420;
+      --bg3:       #141926;
+      --surface:   #1a2035;
+      --border:    #222d44;
+      --accent:    #00e5ff;
+      --accent2:   #7c3aed;
+      --accent3:   #10b981;
+      --text:      #e2e8f0;
+      --muted:     #64748b;
+      --dim:       #94a3b8;
+      --mono:      'JetBrains Mono', monospace;
+      --sans:      'Space Grotesk', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 2.5rem;
+      background: rgba(10,13,19,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: .95rem;
+      color: var(--accent);
+      letter-spacing: .04em;
+    }
+    .nav-logo span { color: var(--muted); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--dim);
+      text-decoration: none;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 2.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Grid lines background */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black, transparent);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--accent);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 36px; height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .name-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--dim);
+      max-width: 600px;
+      margin-bottom: 2.8rem;
+      font-weight: 400;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.75rem;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+    .btn-primary:hover { background: #33eaff; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,229,255,.3); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    /* Floating terminal card */
+    .terminal-float {
+      position: absolute;
+      right: 2rem; top: 50%;
+      transform: translateY(-50%);
+      width: 400px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,.6);
+      display: none;
+    }
+
+    @media (min-width: 1100px) { .terminal-float { display: block; } }
+
+    .terminal-bar {
+      background: var(--bg2);
+      padding: .6rem 1rem;
+      display: flex; align-items: center; gap: .5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+    .terminal-title { font-family: var(--mono); font-size: .7rem; color: var(--muted); margin-left: .5rem; }
+
+    .terminal-body {
+      padding: 1.2rem 1.4rem;
+      font-family: var(--mono);
+      font-size: .78rem;
+      line-height: 1.85;
+    }
+    .t-prompt { color: var(--accent3); }
+    .t-cmd { color: var(--text); }
+    .t-comment { color: var(--muted); }
+    .t-key { color: var(--accent); }
+    .t-val { color: #f97316; }
+    .t-str { color: var(--accent3); }
+    .t-cursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--accent);
+      vertical-align: middle;
+      animation: blink 1s step-start infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── SECTION SHARED ── */
+    section {
+      padding: 6rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--accent);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills { max-width: 1100px; }
+
+    .skill-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.6rem;
+      transition: border-color .25s, transform .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-group::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+    .skill-group.lang::before { background: linear-gradient(90deg, var(--accent), transparent); }
+    .skill-group.frontend::before { background: linear-gradient(90deg, #ec4899, transparent); }
+    .skill-group.backend::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+    .skill-group.devops::before { background: linear-gradient(90deg, #f97316, transparent); }
+    .skill-group.linux::before { background: linear-gradient(90deg, #facc15, transparent); }
+    .skill-group.tools::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+
+    .skill-group:hover { border-color: rgba(0,229,255,.3); transform: translateY(-3px); }
+
+    .skill-group-header {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .skill-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .skill-icon.lang     { background: rgba(0,229,255,.12); }
+    .skill-icon.frontend { background: rgba(236,72,153,.12); }
+    .skill-icon.backend  { background: rgba(16,185,129,.12); }
+    .skill-icon.devops   { background: rgba(249,115,22,.12); }
+    .skill-icon.linux    { background: rgba(250,204,21,.12); }
+    .skill-icon.tools    { background: rgba(124,58,237,.12); }
+
+    .skill-group-title {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: .02em;
+    }
+
+    .skill-chips {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: .72rem;
+      padding: .3rem .7rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--dim);
+      background: var(--surface);
+      transition: all .2s;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── ABOUT ── */
+    #about {
+      border-top: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .about-text p {
+      color: var(--dim);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: var(--mono);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: .4rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    #contact h2 { margin-bottom: 1rem; }
+    #contact p {
+      color: var(--dim);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .85rem 1.5rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 500;
+      transition: all .2s;
+    }
+    .contact-card:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .contact-card svg { width: 18px; height: 18px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+    }
+    footer span { color: var(--accent3); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      #hero { padding: 7rem 1.25rem 4rem; }
+      section { padding: 4rem 1.25rem; }
+    }
+
+    /* ── GLOW ORBS ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: .15;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--accent2); top: -150px; right: -150px; }
+    .orb-2 { width: 400px; height: 400px; background: var(--accent); bottom: -100px; left: -100px; opacity: .08; }
+  </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>~/</span>shubham-patra</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding-top:8rem; padding-bottom:5rem; max-width:100%; border-bottom:1px solid var(--border);">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Full Stack Engineer &amp; DevOps Practitioner</p>
+    <h1>
+      Hi, I'm <br/>
+      <span class="name-accent">Shubham Sanjay<br/>Patra</span>
+    </h1>
+    <p class="hero-sub">
+      I build performant web applications and resilient cloud infrastructure — from pixel-perfect frontends to Kubernetes clusters and everything in between.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:prasantabehra5@gmail.com" class="btn btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Get in touch
+      </a>
+      <a href="https://github.com/shubhampatra" target="_blank" rel="noopener" class="btn btn-ghost">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.04c-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.19a11.07 11.07 0 015.8 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.7.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56C20.71 21.42 24 17.1 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating Terminal -->
+  <div class="terminal-float">
+    <div class="terminal-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span class="terminal-title">shubham@arch ~ zsh</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-prompt">❯ </span><span class="t-cmd">cat developer.json</span></div>
+      <div class="t-comment">{</div>
+      <div>&nbsp;&nbsp;<span class="t-key">"name"</span><span>: </span><span class="t-str">"Shubham Sanjay Patra"</span><span>,</span></div>
+      <div>&nbsp;&nbsp;<span class="t-key">"role"</span><span>: </span><span class="t-str">"Full Stack + DevOps"</span><span>,</span></div>
+      <div>&nbsp;&nbsp;<span class="t-key">"languages"</span><span>: [</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Python"</span><span>, </span><span class="t-str">"Go"</span><span>, </span><span class="t-str">"TypeScript"</span></div>
+      <div>&nbsp;&nbsp;<span>],</span></div>
+      <div>&nbsp;&nbsp;<span class="t-key">"cloud"</span><span>: </span><span class="t-str">"AWS"</span><span>,</span></div>
+      <div>&nbsp;&nbsp;<span class="t-key">"os"</span><span>: </span><span class="t-str">"Arch Linux btw"</span><span>,</span></div>
+      <div>&nbsp;&nbsp;<span class="t-key">"openToWork"</span><span>: </span><span class="t-val">true</span></div>
+      <div class="t-comment">}</div>
+      <br/>
+      <div><span class="t-prompt">❯ </span><span class="t-cmd">kubectl get pods --all-namespaces</span></div>
+      <div><span class="t-comment">NAMESPACE&nbsp;&nbsp;NAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;STATUS</span></div>
+      <div><span class="t-str">default&nbsp;&nbsp;&nbsp;&nbsp;portfolio&nbsp;&nbsp;&nbsp;Running ✓</span></div>
+      <div><span class="t-str">prod&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;api-server&nbsp;&nbsp;Running ✓</span></div>
+      <br/>
+      <div><span class="t-prompt">❯ </span><span class="t-cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-tag reveal">Expertise</p>
+  <h2 class="reveal">What I work with</h2>
+
+  <div class="skill-groups">
+
+    <div class="skill-group lang reveal">
+      <div class="skill-group-header">
+        <div class="skill-icon lang">⚡</div>
+        <span class="skill-group-title">Languages</span>
+      </div>
+      <div class="skill-chips">
+        <span class="chip">Python</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">Go</span>
+        <span class="chip">C</span>
+      </div>
+    </div>
+
+    <div class="skill-group frontend reveal">
+      <div class="skill-group-header">
+        <div class="skill-icon frontend">🎨</div>
+        <span class="skill-group-title">Frontend</span>
+      </div>
+      <div class="skill-chips">
+        <span class="chip">React</span>
+        <span class="chip">Next.js</span>
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+      </div>
+    </div>
+
+    <div class="skill-group backend reveal">
+      <div class="skill-group-header">
+        <div class="skill-icon backend">🔧</div>
+        <span class="skill-group-title">Backend</span>
+      </div>
+      <div class="skill-chips">
+        <span class="chip">Node.js</span>
+        <span class="chip">Express</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">MongoDB</span>
+        <span class="chip">Redis</span>
+      </div>
+    </div>
+
+    <div class="skill-group devops reveal">
+      <div class="skill-group-header">
+        <div class="skill-icon devops">☁️</div>
+        <span class="skill-group-title">DevOps &amp; Cloud</span>
+      </div>
+      <div class="skill-chips">
+        <span class="chip">Docker</span>
+        <span class="chip">Kubernetes</span>
+        <span class="chip">AWS</span>
+        <span class="chip">CI/CD</span>
+        <span class="chip">Terraform</span>
+        <span class="chip">Nginx</span>
+      </div>
+    </div>
+
+    <div class="skill-group linux reveal">
+      <div class="skill-group-header">
+        <div class="skill-icon linux">🐧</div>
+        <span class="skill-group-title">Linux</span>
+      </div>
+      <div class="skill-chips">
+        <span class="chip">Ubuntu/Debian</span>
+        <span class="chip">Arch Linux</span>
+        <span class="chip">Systemd</span>
+        <span class="chip">Shell Scripting</span>
+        <span class="chip">Networking</span>
+        <span class="chip">Security</span>
+      </div>
+    </div>
+
+    <div class="skill-group tools reveal">
+      <div class="skill-group-header">
+        <div class="skill-icon tools">🛠️</div>
+        <span class="skill-group-title">Tools</span>
+      </div>
+      <div class="skill-chips">
+        <span class="chip">Git</span>
+        <span class="chip">VS Code</span>
+        <span class="chip">Vim</span>
+        <span class="chip">Postman</span>
+        <span class="chip">Figma</span>
+        <span class="chip">TODOS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-tag reveal">About</p>
+  <h2 class="reveal">The engineer behind the stack</h2>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm Shubham Sanjay Patra — a full stack engineer who thinks in systems. I care as much about how code deploys as how it's written, which is why I operate across the full spectrum: crafting polished React interfaces, designing Node.js APIs, and orchestrating them all on AWS with Kubernetes.
+      </p>
+      <p>
+        My Linux setup runs Arch (yes, I use Arch btw), and I'm comfortable in the terminal whether I'm writing shell scripts, tuning Nginx configs, or hardening a server. Infrastructure is code to me, not an afterthought.
+      </p>
+      <p>
+        I believe in building things that are reliable, observable, and easy to reason about — then automating everything that can be automated.
+      </p>
+    </div>
+
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Languages</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">DevOps Tools</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Full</div>
+        <div class="stat-label">Stack</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Coffee Driven</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-tag reveal">Contact</p>
+  <h2 class="reveal">Let's build something</h2>
+  <p class="reveal">Open to full-time roles, freelance projects, and interesting problems. Reach out through any of the channels below.</p>
+
+  <div class="contact-links reveal">
+    <a href="mailto:prasantabehra5@gmail.com" class="contact-card">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      prasantabehra5@gmail.com
+    </a>
+    <a href="https://github.com/shubhampatra" target="_blank" rel="noopener" class="contact-card">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.04c-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.19a11.07 11.07 0 015.8 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.7.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56C20.71 21.42 24 17.1 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+      github.com/shubhampatra
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built by <span>Shubham Sanjay Patra</span> &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; All systems <span>running ✓</span></p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Stagger skill group reveals
+  document.querySelectorAll('.skill-group').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.07}s`;
+  });
+</script>
+</body>
+</html>
